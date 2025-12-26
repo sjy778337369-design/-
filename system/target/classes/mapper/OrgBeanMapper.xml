@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.binhai.system.org.OrgBeanMapper">
+
+    <resultMap id="BaseResultMap" type="com.binhai.system.org.OrgBean">
+            <id property="id" column="id" jdbcType="INTEGER"/>
+            <result property="name" column="name" jdbcType="VARCHAR"/>
+            <result property="address" column="address" jdbcType="VARCHAR"/>
+            <result property="tel" column="tel" jdbcType="VARCHAR"/>
+            <result property="remark" column="remark" jdbcType="VARCHAR"/>
+            <result property="leader" column="leader" jdbcType="VARCHAR"/>
+            <result property="parentid" column="parentid" jdbcType="INTEGER"/>
+            <result property="state" column="state" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,name,address,
+        tel,remark,leader,
+        parentid,state
+    </sql>
+    <select id="selectAllInfos" resultType="com.binhai.system.org.OrgBean">
+        select *,'' as parentname from t_org where parentid=0
+        UNION
+        select b.*,a.name as parentname from t_org as a,t_org as b where b.parentid=a.id  and b.state=0
+    </select>
+</mapper>
