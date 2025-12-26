@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.binhai.order.ticket.TicketBeanMapper">
+
+    <resultMap id="BaseResultMap" type="com.binhai.order.ticket.TicketBean">
+            <id property="id" column="id" jdbcType="INTEGER"/>
+            <result property="startstation" column="startstation" jdbcType="VARCHAR"/>
+            <result property="endstation" column="endstation" jdbcType="VARCHAR"/>
+            <result property="starttime" column="starttime" jdbcType="TIMESTAMP"/>
+            <result property="checi" column="checi" jdbcType="VARCHAR"/>
+            <result property="sitetype" column="sitetype" jdbcType="VARCHAR"/>
+            <result property="state" column="state" jdbcType="INTEGER"/>
+            <result property="ifdelete" column="ifdelete" jdbcType="INTEGER"/>
+            <result property="version" column="version" jdbcType="INTEGER"/>
+            <result property="userid" column="userid" jdbcType="INTEGER"/>
+            <result property="username" column="username" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,startstation,endstation,
+        starttime,checi,sitetype,
+        state,ifdelete,version,userid
+    </sql>
+    <select id="selectAllInfosForManager" resultType="com.binhai.order.ticket.TicketBean">
+        select a.*,b.name as username from t_ticket as a,t_user as b
+          where b.id=a.userid and a.ifdelete=0
+    </select>
+</mapper>
